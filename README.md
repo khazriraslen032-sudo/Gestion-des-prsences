@@ -1,6 +1,6 @@
 # Registre de présence par QR code
 
-Application web de gestion des présences en classe. Le professeur démarre une séance et affiche un **QR code qui change toutes les 30 secondes** ; les étudiants le scannent avec la caméra de leur téléphone pour enregistrer leur présence. Le but est d'empêcher un étudiant de se déclarer présent depuis l'extérieur de la salle.
+Application web de gestion des présences en classe. Le professeur démarre une séance et affiche un **QR code qui change toutes les 3 secondes** ; les étudiants le scannent avec la caméra de leur téléphone pour enregistrer leur présence. Le but est d'empêcher un étudiant de se déclarer présent depuis l'extérieur de la salle.
 
 > Projet de démonstration développé en PHP et MySQL. Voir la section [Limites et pistes d'amélioration](#limites-et-pistes-damélioration).
 
