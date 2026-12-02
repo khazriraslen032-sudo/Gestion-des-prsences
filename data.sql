@@ -1,13 +1,3 @@
-DROP TABLE IF EXISTS presence;
-DROP TABLE IF EXISTS siences;
-DROP TABLE IF EXISTS pref_groupe_mat;
-DROP TABLE IF EXISTS pref_groupe;
-DROP TABLE IF EXISTS pref_mat;
-DROP TABLE IF EXISTS matiere;
-DROP TABLE IF EXISTS etudiant;
-DROP TABLE IF EXISTS prefeceur;
-DROP TABLE IF EXISTS user;
-DROP TABLE IF EXISTS groupe;
 create table groupe (
     id_group INT AUTO_INCREMENT,
     nom   VARCHAR(50) NOT NULL,
@@ -69,17 +59,3 @@ CREATE TABLE presence (
    FOREIGN KEY(id_e) REFERENCES  user(id),
    FOREIGN KEY(id_s) REFERENCES  siences(id_s)
 );
-INSERT INTO groupe(nom,anne)  VALUES("2GLSI1",2);
-INSERT INTO groupe(nom,anne)  VALUES("2GLSI2",2);
-INSERT INTO groupe(nom,anne)  VALUES("2GLSI3",2);
-INSERT INTO groupe(nom,anne)  VALUES("2GLSI4",2);
-INSERT INTO  user values('12401369',"123456","e");
-INSERT INTO  user values('12345678',"123456","p");
-INSERT INTO  etudiant values('12401369',"raslen",1);
-INSERT INTO   matiere VALUES('base de donner');
-INSERT INTO  prefeceur values('12345678',"mona");
-INSERT INTO  pref_groupe_mat VALUES('12345678','base de donner',1);
-INSERT INTO  pref_groupe_mat VALUES('12345678','base de donner',2);
-
-
-
