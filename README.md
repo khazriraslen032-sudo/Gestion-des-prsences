@@ -98,12 +98,6 @@ Une photo du QR code envoyée plus d'une minute plus tard est donc refusée.
 
 5. **HTTPS** : l'accès à la caméra l'exige (sauf sur `localhost`).
 
-## Comptes de test
-
-| Rôle | Identifiant | Mot de passe |
-|---|---|---|
-| Professeur (mona) | `12345678` | `123456` |
-| Étudiant (raslen, groupe 2GLSI1) | `12401369` | `123456` |
 
 ## Utilisation
 
