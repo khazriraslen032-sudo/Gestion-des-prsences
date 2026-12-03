@@ -9,7 +9,7 @@ Application web de gestion des présences en classe. Le professeur démarre une 
 **Professeur**
 - Connexion et espace dédié.
 - Choix du groupe et de la matière, puis création d'une séance.
-- QR code dynamique, renouvelé toutes les 30 secondes.
+- QR code dynamique, renouvelé toutes les 3 secondes.
 - Liste des étudiants du groupe mise à jour automatiquement (toutes les 5 secondes).
 - Correction manuelle : un clic bascule un étudiant entre *présent* et *absent* (utile pour un étudiant sans téléphone).
 - Déconnexion.
@@ -28,16 +28,16 @@ Le QR code ne contient pas un simple numéro de séance, mais trois éléments s
 id_séance . créneau . signature
 ```
 
-- `créneau` : `time() / 30`, un nouveau créneau toutes les 30 secondes ;
+- `créneau` : `time() / 3`, un nouveau créneau toutes les 3 secondes ;
 - `signature` : les 16 premiers caractères de `HMAC-SHA256(id_séance | code | créneau, SECRET)`.
 
-Le `code` (6 chiffres) est généré à la création de la séance et reste côté serveur. Le `SECRET` est défini dans `db.php`. À la réception, `scan.php` recalcule la signature et la compare à celle du QR code. Il n'accepte que le créneau courant ou le précédent, soit **30 à 60 secondes de validité**.
+Le `code` (6 chiffres) est généré à la création de la séance et reste côté serveur. Le `SECRET` est défini dans `db.php`. À la réception, `scan.php` recalcule la signature et la compare à celle du QR code. Il n'accepte que le créneau courant ou le précédent, soit **3 à 6 secondes de validité**.
 
 Le QR code n'est de plus accepté que :
 - pour une séance du jour (`dat = CURDATE()`) ;
 - pour un étudiant appartenant au groupe de la séance.
 
-Une photo du QR code envoyée plus d'une minute plus tard est donc refusée.
+Une photo du QR code envoyée quelques secondes plus tard est donc refusée.
 
 ## Technologies
 
@@ -98,11 +98,10 @@ Une photo du QR code envoyée plus d'une minute plus tard est donc refusée.
 
 5. **HTTPS** : l'accès à la caméra l'exige (sauf sur `localhost`).
 
-
 ## Utilisation
 
 1. Le professeur se connecte, choisit un groupe et une matière, puis clique sur *cree sience*.
-2. Le QR code s'affiche et se renouvelle toutes les 30 secondes. Le professeur le projette dans la salle.
+2. Le QR code s'affiche et se renouvelle toutes les 3 secondes. Le professeur le projette dans la salle.
 3. Les étudiants se connectent, ouvrent *enregistrement*, appuient sur *Ouvrir la caméra* et scannent le QR code.
 4. Leur nom passe à *Présent* dans la liste du professeur en quelques secondes. Le professeur peut corriger manuellement.
 5. Les étudiants consultent leurs absences dans *history*.
@@ -114,7 +113,7 @@ Une photo du QR code envoyée plus d'une minute plus tard est donc refusée.
 - Les listes « groupe » et « matière » du professeur sont indépendantes : la combinaison n'est pas vérifiée côté serveur.
 - Les trimestres sont codés en dur dans `history.php` (T1 : 15 septembre au 31 décembre, T2 : le reste de l'année).
 - Une séance n'est valable que le jour de sa création.
-- Une photo du QR code transmise en direct reste utilisable quelques secondes : une vérification de la position géographique renforcerait le contrôle.
+- Une photo du QR code transmise en direct dans les secondes qui suivent reste utilisable : une vérification de la position géographique renforcerait le contrôle.
 - Les bibliothèques JavaScript sont chargées depuis un CDN : une connexion Internet est nécessaire.
 
 ## Auteur
