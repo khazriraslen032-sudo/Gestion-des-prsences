@@ -106,15 +106,6 @@ Une photo du QR code envoyée quelques secondes plus tard est donc refusée.
 4. Leur nom passe à *Présent* dans la liste du professeur en quelques secondes. Le professeur peut corriger manuellement.
 5. Les étudiants consultent leurs absences dans *history*.
 
-## Limites et pistes d'amélioration
-
-- Version de démonstration : les mots de passe sont stockés en clair et les requêtes SQL sont construites par concaténation. Avant tout usage réel, utiliser `password_hash()` et des requêtes préparées.
-- Pas de page d'administration : groupes, matières et utilisateurs s'ajoutent directement en SQL.
-- Les listes « groupe » et « matière » du professeur sont indépendantes : la combinaison n'est pas vérifiée côté serveur.
-- Les trimestres sont codés en dur dans `history.php` (T1 : 15 septembre au 31 décembre, T2 : le reste de l'année).
-- Une séance n'est valable que le jour de sa création.
-- Une photo du QR code transmise en direct dans les secondes qui suivent reste utilisable : une vérification de la position géographique renforcerait le contrôle.
-- Les bibliothèques JavaScript sont chargées depuis un CDN : une connexion Internet est nécessaire.
 
 ## Auteur
 
